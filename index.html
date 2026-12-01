@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Portofolio pribadi Aruna Wijaya — Creative Director & Brand Architect dengan estetika Quiet Luxury.">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <title>Aruna Wijaya — Creative Director &amp; Brand Architect</title>
 
     <!-- Favicon monogram SVG bawaan agar ikon tab browser tampil tajam di semua perangkat -->
@@ -14,11 +15,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-    <!-- Menghubungkan stylesheet eksternal -->
-    <link rel="stylesheet" href="style.css">
-
-    <!-- Menghubungkan file JavaScript eksternal -->
-    <script src="script.js" defer></script>
+    <!-- Parameter versi membantu browser perangkat lain langsung memuat pembaruan terbaru -->
+    <link rel="stylesheet" href="style.css?v=20261201141204">
+    <script src="script.js?v=20261201141204" defer></script>
 </head>
 <body id="top">
 
@@ -35,7 +34,7 @@
         </div>
     </div>
 
-    <!-- Kursor kustom (desktop) & efek kilau sentuh (perangkat layar sentuh) -->
+    <!-- Kursor magnetik khusus perangkat desktop dengan mouse -->
     <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
     <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
 
@@ -52,12 +51,11 @@
             </a>
 
             <div class="header-controls">
-                <!-- Menu navigasi utama -->
                 <nav class="main-nav" id="main-nav" aria-label="Navigasi Utama">
                     <a href="#about" class="nav-link" data-section="about">About</a>
                     <a href="#works" class="nav-link" data-section="works">Works</a>
                     <a href="#process" class="nav-link" data-section="process">Process</a>
-                    <a href="#expertise" class="nav-link" data-section="expertise">Expertise</a>
+                    <a href="#packages" class="nav-link" data-section="packages">Packages</a>
                     <a href="#faq" class="nav-link" data-section="faq">FAQ</a>
                     <a href="#contact" class="nav-link nav-cta" data-section="contact" data-magnetic>Consultation</a>
                 </nav>
@@ -74,7 +72,7 @@
                     <span class="theme-icon theme-icon-moon" aria-hidden="true">&#9790;</span>
                 </button>
 
-                <!-- Tombol menu hamburger untuk layar ponsel -->
+                <!-- Tombol menu hamburger khusus tampilan ponsel -->
                 <button
                     type="button"
                     class="menu-toggle"
@@ -95,10 +93,9 @@
 
     <main>
         <!-- =========================================================
-             1. HERO SECTION (DENGAN PARALLAX & SVG LINE DRAW)
+             1. HERO SECTION (PARALLAX DESKTOP & ULTRA-RINGAN DI HP)
              ========================================================= -->
         <section class="hero">
-            <!-- Ornamen cahaya lembut latar belakang untuk efek kedalaman parallax -->
             <div class="ambient-orb orb-1 parallax-layer" data-speed="0.04" aria-hidden="true"></div>
             <div class="ambient-orb orb-2 parallax-layer" data-speed="-0.03" aria-hidden="true"></div>
 
@@ -115,15 +112,15 @@
                     <p class="hero-description">
                         Membantu pendiri brand, rumah mode, dan studio arsitektur membangun
                         kehadiran digital dengan estetika <em>quiet luxury</em> yang terasa
-                        hangat, autentik, dan berkesan di setiap perangkat.
+                        hangat, autentik, dan lancar di setiap perangkat.
                     </p>
                     <div class="hero-actions">
                         <a href="#works" class="btn btn-primary" data-magnetic>Explore Selected Works</a>
-                        <a href="#contact" class="btn btn-outline" data-magnetic>Private Consultation</a>
+                        <a href="#packages" class="btn btn-outline" data-magnetic>View Investment Tiers</a>
                     </div>
                 </div>
 
-                <!-- Bingkai visual editorial dengan SVG yang tergambar otomatis -->
+                <!-- Bingkai visual editorial dengan animasi SVG Line Draw -->
                 <div class="hero-visual reveal" data-delay="180">
                     <div class="editorial-frame parallax-card" id="hero-parallax-card">
                         <div class="frame-badge">Est. 2018 &mdash; Jakarta</div>
@@ -157,7 +154,6 @@
                     <span>Bespoke Typography</span><span class="marquee-diamond">&diams;</span>
                     <span>Digital Flagship</span><span class="marquee-diamond">&diams;</span>
                 </div>
-                <!-- Duplikasi grup agar putaran pita berjalan mulus tanpa jeda -->
                 <div class="marquee-group" aria-hidden="true">
                     <span>Brand Architecture</span><span class="marquee-diamond">&diams;</span>
                     <span>Quiet Luxury Aesthetics</span><span class="marquee-diamond">&diams;</span>
@@ -196,7 +192,6 @@
                             eksekusi tetap terjaga di standar tertinggi.
                         </p>
 
-                        <!-- Metrik pencapaian dengan animasi hitung angka -->
                         <div class="metrics-grid" id="metrics-grid">
                             <div class="metric-item">
                                 <span class="metric-value" data-target="8" data-suffix="+" data-pad="true">08+</span>
@@ -217,7 +212,7 @@
         </section>
 
         <!-- =========================================================
-             3. SELECTED WORKS / FILTER KATEGORI & CASE STUDY MODAL
+             3. SELECTED WORKS (ILUSTRASI SVG UNIK + TAG KEAHLIAN)
              ========================================================= -->
         <section id="works" class="section">
             <div class="container">
@@ -227,7 +222,7 @@
                         <h2 class="section-title">Kurasi Karya Pilihan</h2>
                     </div>
                     <p class="section-subtitle">
-                        Perpaduan strategi visual dan ketenangan editorial. Pilih kategori atau klik kartu untuk membaca studi kasus.
+                        Setiap proyek dilengkapi ilustrasi khusus, sistem warna, dan detail studi kasus. Klik kartu untuk melihat rincian.
                     </p>
                 </div>
 
@@ -240,108 +235,180 @@
                 </div>
 
                 <div class="works-grid" id="works-grid">
+                    <!-- Karya 1: Sora & Linen (Ilustrasi pola lengkung kain & tenun) -->
                     <article class="work-card reveal" data-category="brand" data-project="sora-linen">
                         <div class="work-thumbnail work-thumb-1">
                             <span class="work-year">2026</span>
-                            <div class="thumb-monogram">S&amp;L</div>
+                            <svg class="work-svg" viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M25 110C55 50 95 50 110 110C125 50 165 50 195 110" stroke="currentColor" stroke-width="1.2"/>
+                                <path d="M40 30C70 85 150 85 180 30" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>
+                                <circle cx="110" cy="48" r="16" stroke="currentColor" stroke-width="1.1"/>
+                                <line x1="25" y1="122" x2="195" y2="122" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+                            </svg>
+                            <span class="thumb-code">S&amp;L</span>
                         </div>
                         <div class="work-info">
                             <span class="work-category">Brand Identity &amp; Web</span>
                             <h3 class="work-title">Sora &amp; Linen Atelier</h3>
                             <p class="work-desc">
-                                Perancangan identitas digital dan katalog editorial untuk rumah
-                                busana berbahan serat alami asal Bali.
+                                Identitas digital dan katalog editorial untuk rumah busana berbahan serat alami asal Bali.
                             </p>
+                            <div class="work-tags">
+                                <span>Art Direction</span>
+                                <span>Editorial UI</span>
+                                <span>Lookbook</span>
+                            </div>
                             <button type="button" class="text-link modal-trigger" data-project="sora-linen">
                                 View Case Study &rarr;
                             </button>
                         </div>
                     </article>
 
-                    <article class="work-card reveal" data-category="architecture" data-project="kala-residence" data-delay="90">
+                    <!-- Karya 2: Kala Residence (Ilustrasi elevasi arsitektur minimalis) -->
+                    <article class="work-card reveal" data-category="architecture" data-project="kala-residence" data-delay="80">
                         <div class="work-thumbnail work-thumb-2">
                             <span class="work-year">2025</span>
-                            <div class="thumb-monogram">KALA</div>
+                            <svg class="work-svg" viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <rect x="42" y="34" width="136" height="82" stroke="currentColor" stroke-width="1.1"/>
+                                <path d="M84 116V68C84 53.6 95.6 42 110 42C124.4 42 136 53.6 136 68V116" stroke="currentColor" stroke-width="1.2"/>
+                                <line x1="22" y1="116" x2="198" y2="116" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
+                                <line x1="62" y1="34" x2="62" y2="116" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+                                <line x1="158" y1="34" x2="158" y2="116" stroke="currentColor" stroke-opacity="0.3" stroke-width="1"/>
+                            </svg>
+                            <span class="thumb-code">KALA</span>
                         </div>
                         <div class="work-info">
                             <span class="work-category">Architectural Showcase</span>
                             <h3 class="work-title">Kala Residence Studio</h3>
                             <p class="work-desc">
-                                Halaman portofolio arsitektur residensial dengan fokus pada
-                                tata letak majalah seni dan kenyamanan navigasi.
+                                Portofolio arsitektur residensial dengan tata letak majalah seni dan navigasi tenang.
                             </p>
+                            <div class="work-tags">
+                                <span>Grid System</span>
+                                <span>Web Craft</span>
+                                <span>Typography</span>
+                            </div>
                             <button type="button" class="text-link modal-trigger" data-project="kala-residence">
                                 View Case Study &rarr;
                             </button>
                         </div>
                     </article>
 
-                    <article class="work-card reveal" data-category="digital" data-project="verana-parfum" data-delay="180">
+                    <!-- Karya 3: Vérana Parfum (Ilustrasi flakon parfum & siluet botani) -->
+                    <article class="work-card reveal" data-category="digital" data-project="verana-parfum" data-delay="160">
                         <div class="work-thumbnail work-thumb-3">
                             <span class="work-year">2025</span>
-                            <div class="thumb-monogram">VÉR</div>
+                            <svg class="work-svg" viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <rect x="86" y="48" width="48" height="68" rx="6" stroke="currentColor" stroke-width="1.2"/>
+                                <rect x="98" y="34" width="24" height="14" stroke="currentColor" stroke-width="1.1"/>
+                                <line x1="102" y1="24" x2="118" y2="24" stroke="currentColor" stroke-width="1.2"/>
+                                <path d="M110 98C110 80 120 70 130 62" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
+                                <circle cx="110" cy="82" r="10" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>
+                            </svg>
+                            <span class="thumb-code">VÉR</span>
                         </div>
                         <div class="work-info">
                             <span class="work-category">Digital Flagship</span>
                             <h3 class="work-title">Vérana Botanical Parfum</h3>
                             <p class="work-desc">
-                                Pengalaman presentasi koleksi wewangian artisanal yang memadukan
-                                narasi puitis dan hierarki tipografi lembut.
+                                Presentasi koleksi wewangian artisanal yang memadukan narasi puitis dan tipografi lembut.
                             </p>
+                            <div class="work-tags">
+                                <span>Storytelling</span>
+                                <span>Flagship Web</span>
+                                <span>Motion</span>
+                            </div>
                             <button type="button" class="text-link modal-trigger" data-project="verana-parfum">
                                 View Case Study &rarr;
                             </button>
                         </div>
                     </article>
 
+                    <!-- Karya 4: Aurea Horology (Ilustrasi dial mekanik & orbit waktu) -->
                     <article class="work-card reveal" data-category="brand" data-project="aurea-horology">
                         <div class="work-thumbnail work-thumb-2">
                             <span class="work-year">2025</span>
-                            <div class="thumb-monogram">AUREA</div>
+                            <svg class="work-svg" viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <circle cx="110" cy="70" r="44" stroke="currentColor" stroke-width="1.2"/>
+                                <circle cx="110" cy="70" r="32" stroke="currentColor" stroke-opacity="0.4" stroke-width="1"/>
+                                <line x1="110" y1="70" x2="110" y2="44" stroke="currentColor" stroke-width="1.3"/>
+                                <line x1="110" y1="70" x2="130" y2="80" stroke="currentColor" stroke-width="1.1"/>
+                                <circle cx="110" cy="70" r="3" fill="currentColor"/>
+                            </svg>
+                            <span class="thumb-code">AUREA</span>
                         </div>
                         <div class="work-info">
                             <span class="work-category">Brand Identity</span>
                             <h3 class="work-title">Aurea Fine Horology</h3>
                             <p class="work-desc">
-                                Penyegaran sistem identitas dan panduan tipografi untuk kolektor
-                                jam tangan mekanik edisi terbatas.
+                                Sistem identitas dan panduan tipografi presisi untuk kolektor jam tangan mekanik.
                             </p>
+                            <div class="work-tags">
+                                <span>Brand System</span>
+                                <span>Monogram</span>
+                                <span>Guidelines</span>
+                            </div>
                             <button type="button" class="text-link modal-trigger" data-project="aurea-horology">
                                 View Case Study &rarr;
                             </button>
                         </div>
                     </article>
 
-                    <article class="work-card reveal" data-category="architecture" data-project="nusa-pavilion" data-delay="90">
+                    <!-- Karya 5: Nusa Pavilion (Ilustrasi atap paviliun & refleksi air) -->
+                    <article class="work-card reveal" data-category="architecture" data-project="nusa-pavilion" data-delay="80">
                         <div class="work-thumbnail work-thumb-3">
                             <span class="work-year">2024</span>
-                            <div class="thumb-monogram">NUSA</div>
+                            <svg class="work-svg" viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M40 72L110 34L180 72" stroke="currentColor" stroke-width="1.2"/>
+                                <line x1="58" y1="72" x2="58" y2="96" stroke="currentColor" stroke-width="1.1"/>
+                                <line x1="162" y1="72" x2="162" y2="96" stroke="currentColor" stroke-width="1.1"/>
+                                <line x1="34" y1="96" x2="186" y2="96" stroke="currentColor" stroke-width="1.1"/>
+                                <line x1="52" y1="108" x2="168" y2="108" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>
+                                <line x1="74" y1="118" x2="146" y2="118" stroke="currentColor" stroke-opacity="0.28" stroke-width="1"/>
+                            </svg>
+                            <span class="thumb-code">NUSA</span>
                         </div>
                         <div class="work-info">
                             <span class="work-category">Architecture &amp; Spatial</span>
                             <h3 class="work-title">Nusa Sanctuary Pavilion</h3>
                             <p class="work-desc">
-                                Kurasi pameran digital untuk resor butik berkelanjutan dengan
-                                pendekatan visual yang tenang dan organik.
+                                Pameran digital untuk resor butik berkelanjutan dengan suasana tenang dan organik.
                             </p>
+                            <div class="work-tags">
+                                <span>Hospitality</span>
+                                <span>Spatial Web</span>
+                                <span>Visual Mood</span>
+                            </div>
                             <button type="button" class="text-link modal-trigger" data-project="nusa-pavilion">
                                 View Case Study &rarr;
                             </button>
                         </div>
                     </article>
 
-                    <article class="work-card reveal" data-category="digital" data-project="atelier-sembilan" data-delay="180">
+                    <!-- Karya 6: Atelier Sembilan (Ilustrasi cangkir teh & garis uap) -->
+                    <article class="work-card reveal" data-category="digital" data-project="atelier-sembilan" data-delay="160">
                         <div class="work-thumbnail work-thumb-1">
                             <span class="work-year">2024</span>
-                            <div class="thumb-monogram">NO.09</div>
+                            <svg class="work-svg" viewBox="0 0 220 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path d="M74 68H146V84C146 102 130 114 110 114C90 114 74 102 74 84V68Z" stroke="currentColor" stroke-width="1.2"/>
+                                <line x1="62" y1="118" x2="158" y2="118" stroke="currentColor" stroke-opacity="0.5" stroke-width="1"/>
+                                <path d="M96 54C92 44 100 38 96 28" stroke="currentColor" stroke-opacity="0.55" stroke-width="1"/>
+                                <path d="M112 54C108 44 116 38 112 28" stroke="currentColor" stroke-opacity="0.75" stroke-width="1"/>
+                                <path d="M128 54C124 44 132 38 128 28" stroke="currentColor" stroke-opacity="0.55" stroke-width="1"/>
+                            </svg>
+                            <span class="thumb-code">NO.09</span>
                         </div>
                         <div class="work-info">
                             <span class="work-category">Digital Flagship</span>
                             <h3 class="work-title">Atelier Sembilan Tea House</h3>
                             <p class="work-desc">
-                                Platform reservasi ruang cicip teh dan katalog koleksi daun teh
-                                langka dari pegunungan Jawa Barat.
+                                Platform reservasi ruang cicip teh dan katalog koleksi daun teh langka Jawa Barat.
                             </p>
+                            <div class="work-tags">
+                                <span>Reservation UX</span>
+                                <span>Catalog</span>
+                                <span>Copywriting</span>
+                            </div>
                             <button type="button" class="text-link modal-trigger" data-project="atelier-sembilan">
                                 View Case Study &rarr;
                             </button>
@@ -367,7 +434,6 @@
                 </div>
 
                 <div class="timeline-wrapper" id="timeline-wrapper">
-                    <!-- Garis progres vertikal/horizontal yang terisi saat digulir -->
                     <div class="timeline-track" aria-hidden="true">
                         <div class="timeline-fill" id="timeline-fill"></div>
                     </div>
@@ -383,7 +449,7 @@
                             <span class="step-duration">Minggu 1</span>
                         </div>
 
-                        <div class="process-step reveal" data-delay="100">
+                        <div class="process-step reveal" data-delay="90">
                             <div class="step-marker">02</div>
                             <h3>Strategic Architecture</h3>
                             <p>
@@ -393,7 +459,7 @@
                             <span class="step-duration">Minggu 2</span>
                         </div>
 
-                        <div class="process-step reveal" data-delay="200">
+                        <div class="process-step reveal" data-delay="180">
                             <div class="step-marker">03</div>
                             <h3>Craft &amp; Motion</h3>
                             <p>
@@ -403,7 +469,7 @@
                             <span class="step-duration">Minggu 3&ndash;4</span>
                         </div>
 
-                        <div class="process-step reveal" data-delay="300">
+                        <div class="process-step reveal" data-delay="270">
                             <div class="step-marker">04</div>
                             <h3>Refinement &amp; Launch</h3>
                             <p>
@@ -442,7 +508,7 @@
                         </p>
                     </div>
 
-                    <div class="expertise-card reveal" data-delay="100">
+                    <div class="expertise-card reveal" data-delay="90">
                         <span class="roman-numeral">II.</span>
                         <h3>Editorial Web Architecture</h3>
                         <p>
@@ -451,7 +517,7 @@
                         </p>
                     </div>
 
-                    <div class="expertise-card reveal" data-delay="200">
+                    <div class="expertise-card reveal" data-delay="180">
                         <span class="roman-numeral">III.</span>
                         <h3>Art Direction &amp; Systems</h3>
                         <p>
@@ -464,54 +530,199 @@
         </section>
 
         <!-- =========================================================
-             6. TESTIMONIALS / KATA KLIEN
+             6. INVESTMENT TIERS / PAKET LAYANAN (BARU!)
              ========================================================= -->
-        <section id="testimonials" class="section section-alt">
+        <section id="packages" class="section section-alt">
             <div class="container">
                 <div class="section-header reveal">
                     <div>
-                        <span class="section-index">05 / Client Reflections</span>
-                        <h2 class="section-title">Kepercayaan Klien</h2>
+                        <span class="section-index">05 / Investment Tiers</span>
+                        <h2 class="section-title">Paket Kolaborasi &amp; Layanan</h2>
+                    </div>
+
+                    <!-- Sakelar mata uang untuk kenyamanan klien lokal & internasional -->
+                    <div class="currency-switch" role="group" aria-label="Pilih mata uang">
+                        <button type="button" class="currency-btn active" data-currency="IDR">IDR</button>
+                        <button type="button" class="currency-btn" data-currency="USD">USD</button>
                     </div>
                 </div>
 
-                <div class="testimonials-grid">
-                    <blockquote class="quote-card reveal">
-                        <span class="quote-mark">&ldquo;</span>
-                        <p class="quote-text">
-                            Bekerja dengan Aruna mengubah cara klien memandang studio kami.
-                            Tampilan website baru terasa sangat tenang, elegan, dan langsung
-                            meningkatkan kualitas permintaan proyek yang masuk.
-                        </p>
-                        <footer class="quote-author">
-                            <strong>Raka Mahendra</strong>
-                            <span>Principal Architect, Kala Residence</span>
-                        </footer>
-                    </blockquote>
+                <div class="packages-grid">
+                    <!-- Paket 1 -->
+                    <article class="package-card reveal">
+                        <div class="package-top">
+                            <span class="package-tier">Tier 01</span>
+                            <h3>Essential Identity</h3>
+                            <p class="package-lead">Cocok untuk personal brand atau usaha butik yang baru meluncur.</p>
+                        </div>
 
-                    <blockquote class="quote-card reveal" data-delay="120">
-                        <span class="quote-mark">&ldquo;</span>
-                        <p class="quote-text">
-                            Ketelitiannya terhadap jarak, warna, dan pemilihan kata benar-benar
-                            luar biasa. Website kami kini terasa seperti butik pribadi di ruang
-                            digital yang nyaman dikunjungi berulang kali.
-                        </p>
-                        <footer class="quote-author">
-                            <strong>Clarissa Tan</strong>
-                            <span>Founder, Sora &amp; Linen Atelier</span>
-                        </footer>
-                    </blockquote>
+                        <div class="package-price">
+                            <span class="price-value" data-idr="Rp 12 Jt" data-usd="$850">Rp 12 Jt</span>
+                            <span class="price-period">/ estimasi 3&ndash;4 minggu</span>
+                        </div>
+
+                        <ul class="package-features">
+                            <li>Arahan visual &amp; palet warna eksklusif</li>
+                            <li>Halaman portofolio 1 layar editorial</li>
+                            <li>Optimasi kecepatan &amp; tampilan mobile</li>
+                            <li>1 putaran penyempurnaan menyeluruh</li>
+                        </ul>
+
+                        <button type="button" class="btn btn-outline btn-full select-package-btn" data-package="Brand Identity & Direction">
+                            Pilih Paket Ini
+                        </button>
+                    </article>
+
+                    <!-- Paket 2 (Unggulan) -->
+                    <article class="package-card package-featured reveal" data-delay="90">
+                        <span class="featured-badge">Most Requested</span>
+                        <div class="package-top">
+                            <span class="package-tier">Tier 02</span>
+                            <h3>Signature Flagship</h3>
+                            <p class="package-lead">Solusi lengkap bagi brand yang menginginkan kehadiran digital istimewa.</p>
+                        </div>
+
+                        <div class="package-price">
+                            <span class="price-value" data-idr="Rp 24 Jt" data-usd="$1,650">Rp 24 Jt</span>
+                            <span class="price-period">/ estimasi 5&ndash;6 minggu</span>
+                        </div>
+
+                        <ul class="package-features">
+                            <li>Sistem identitas &amp; tipografi lengkap</li>
+                            <li>Website multi-bagian + modal studi kasus</li>
+                            <li>Koreografi animasi &amp; mode tema ganda</li>
+                            <li>Publikasi siap pakai &amp; panduan brand</li>
+                        </ul>
+
+                        <button type="button" class="btn btn-primary btn-full select-package-btn" data-package="Editorial Website Design" data-magnetic>
+                            Pilih Paket Unggulan
+                        </button>
+                    </article>
+
+                    <!-- Paket 3 -->
+                    <article class="package-card reveal" data-delay="180">
+                        <div class="package-top">
+                            <span class="package-tier">Tier 03</span>
+                            <h3>Creative Retainer</h3>
+                            <p class="package-lead">Pendampingan kreatif berkelanjutan untuk studio atau lini musiman.</p>
+                        </div>
+
+                        <div class="package-price">
+                            <span class="price-value" data-idr="Rp 18 Jt" data-usd="$1,250">Rp 18 Jt</span>
+                            <span class="price-period">/ per bulan (kuartalan)</span>
+                        </div>
+
+                        <ul class="package-features">
+                            <li>Pembaruan katalog &amp; kampanye berkala</li>
+                            <li>Konsultasi arahan seni mingguan</li>
+                            <li>Prioritas jadwal pengerjaan aset baru</li>
+                            <li>Evaluasi pengalaman pengguna rutin</li>
+                        </ul>
+
+                        <button type="button" class="btn btn-outline btn-full select-package-btn" data-package="Private Creative Consultation">
+                            Jadwalkan Diskusi
+                        </button>
+                    </article>
                 </div>
             </div>
         </section>
 
         <!-- =========================================================
-             7. FAQ ACCORDION (PERTANYAAN UMUM)
+             7. TESTIMONIALS CAROUSEL (GESER / SWIPE INTERAKTIF)
              ========================================================= -->
-        <section id="faq" class="section">
+        <section id="testimonials" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <div>
+                        <span class="section-index">06 / Client Reflections</span>
+                        <h2 class="section-title">Kepercayaan Klien</h2>
+                    </div>
+
+                    <!-- Kontrol panah carousel di desktop & mobile -->
+                    <div class="carousel-controls">
+                        <button type="button" class="carousel-btn" id="carousel-prev" aria-label="Testimoni sebelumnya">&larr;</button>
+                        <button type="button" class="carousel-btn" id="carousel-next" aria-label="Testimoni berikutnya">&rarr;</button>
+                    </div>
+                </div>
+
+                <div class="carousel-viewport reveal" id="testimonial-carousel">
+                    <div class="carousel-track" id="carousel-track">
+                        <blockquote class="quote-card">
+                            <span class="quote-mark">&ldquo;</span>
+                            <p class="quote-text">
+                                Bekerja dengan Aruna mengubah cara klien memandang studio kami.
+                                Tampilan website baru terasa sangat tenang, elegan, dan langsung
+                                meningkatkan kualitas permintaan proyek yang masuk.
+                            </p>
+                            <footer class="quote-author">
+                                <strong>Raka Mahendra</strong>
+                                <span>Principal Architect, Kala Residence</span>
+                            </footer>
+                        </blockquote>
+
+                        <blockquote class="quote-card">
+                            <span class="quote-mark">&ldquo;</span>
+                            <p class="quote-text">
+                                Ketelitiannya terhadap jarak, warna, dan pemilihan kata benar-benar
+                                luar biasa. Website kami kini terasa seperti butik pribadi di ruang
+                                digital yang nyaman dikunjungi berulang kali.
+                            </p>
+                            <footer class="quote-author">
+                                <strong>Clarissa Tan</strong>
+                                <span>Founder, Sora &amp; Linen Atelier</span>
+                            </footer>
+                        </blockquote>
+
+                        <blockquote class="quote-card">
+                            <span class="quote-mark">&ldquo;</span>
+                            <p class="quote-text">
+                                Peluncuran koleksi parfum perdana kami berjalan jauh melampaui target.
+                                Pengunjung betah membaca cerita tiap varian aroma karena alur desainnya begitu nyaman.
+                            </p>
+                            <footer class="quote-author">
+                                <strong>Devina Larasati</strong>
+                                <span>Creative Lead, Vérana Botanical</span>
+                            </footer>
+                        </blockquote>
+
+                        <blockquote class="quote-card">
+                            <span class="quote-mark">&ldquo;</span>
+                            <p class="quote-text">
+                                Aruna mengerti cara menghadirkan kemewahan tanpa terlihat berlebihan.
+                                Panduan visual yang disusun sangat memudahkan tim internal kami menjaga konsistensi brand.
+                            </p>
+                            <footer class="quote-author">
+                                <strong>Hendra Kusumo</strong>
+                                <span>Co-Founder, Aurea Horology</span>
+                            </footer>
+                        </blockquote>
+
+                        <blockquote class="quote-card">
+                            <span class="quote-mark">&ldquo;</span>
+                            <p class="quote-text">
+                                Di HP maupun layar besar, nuansa ketenangannya tetap terjaga.
+                                Sistem reservasi baru membuat proses pemesanan tamu kami jauh lebih rapi dan berkelas.
+                            </p>
+                            <footer class="quote-author">
+                                <strong>Maya Pranata</strong>
+                                <span>Owner, Atelier Sembilan Bandung</span>
+                            </footer>
+                        </blockquote>
+                    </div>
+                </div>
+
+                <!-- Titik indikator halaman carousel -->
+                <div class="carousel-dots" id="carousel-dots" aria-label="Navigasi halaman testimoni"></div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             8. FAQ ACCORDION (PERTANYAAN UMUM)
+             ========================================================= -->
+        <section id="faq" class="section section-alt">
             <div class="container faq-layout">
                 <div class="faq-intro reveal">
-                    <span class="section-index">06 / Frequently Asked</span>
+                    <span class="section-index">07 / Frequently Asked</span>
                     <h2 class="section-title">Pertanyaan yang Sering Diajukan</h2>
                     <p class="contact-desc">
                         Informasi singkat mengenai proses kerja, estimasi waktu, dan cakupan layanan sebelum kita mulai berdiskusi.
@@ -526,7 +737,7 @@
                         </button>
                         <div class="faq-answer">
                             <p>
-                                Rata-rata pengerjaan berlangsung antara 4 hingga 6 minggu tergantung kompleksitas halaman,
+                                Rata-rata pengerjaan berlangsung antara 3 hingga 6 minggu tergantung paket yang dipilih,
                                 jumlah studi kasus, serta kesiapan materi visual dan naskah dari pihak klien.
                             </p>
                         </div>
@@ -534,13 +745,13 @@
 
                     <div class="faq-item">
                         <button type="button" class="faq-question" aria-expanded="false">
-                            <span>Apakah website sudah dioptimalkan untuk HP dan tablet?</span>
+                            <span>Apakah website sudah dioptimalkan agar ringan di HP?</span>
                             <span class="faq-icon" aria-hidden="true">+</span>
                         </button>
                         <div class="faq-answer">
                             <p>
-                                Tentu. Setiap tata letak, ukuran huruf, jarak antar kartu, hingga animasi dirancang responsif
-                                agar nyaman dilihat dan dinavigasi dari ponsel, tablet, maupun layar desktop lebar.
+                                Tentu. Tata letak, ukuran tipografi, hingga efek animasi disesuaikan secara cerdas agar
+                                tetap indah dan sangat lancar tanpa terasa berat di perangkat ponsel.
                             </p>
                         </div>
                     </div>
@@ -552,8 +763,8 @@
                         </button>
                         <div class="faq-answer">
                             <p>
-                                Ya, sebagian besar klien memilih paket terpadu (Brand Direction &amp; Digital Flagship)
-                                agar logo, pemilihan warna, tipografi, dan website memiliki karakter yang utuh.
+                                Ya, sebagian besar klien memilih paket Signature Flagship agar logo, pemilihan warna,
+                                tipografi, dan pengalaman websitenya memiliki karakter yang utuh.
                             </p>
                         </div>
                     </div>
@@ -565,7 +776,7 @@
                         </button>
                         <div class="faq-answer">
                             <p>
-                                Setiap tahapan disertai sesi tinjauan berkala dan dua putaran penyempurnaan utama sehingga
+                                Setiap tahapan disertai sesi tinjauan berkala dan putaran penyempurnaan terstruktur sehingga
                                 Anda selalu mengetahui perkembangan proyek tanpa kejutan di akhir.
                             </p>
                         </div>
@@ -575,12 +786,12 @@
         </section>
 
         <!-- =========================================================
-             8. CONTACT / PRIVATE CONSULTATION & DETAIL MIKRO
+             9. CONTACT / PRIVATE CONSULTATION
              ========================================================= -->
-        <section id="contact" class="section section-alt">
+        <section id="contact" class="section">
             <div class="container contact-grid">
                 <div class="contact-info reveal">
-                    <span class="section-index">07 / Private Inquiry</span>
+                    <span class="section-index">08 / Private Inquiry</span>
                     <h2 class="section-title">Mari Berdiskusi Tentang Proyek Anda.</h2>
                     <p class="contact-desc">
                         Terbuka untuk kolaborasi identitas brand, portofolio eksklusif, maupun
@@ -608,7 +819,6 @@
                     </div>
                 </div>
 
-                <!-- Formulir konsultasi dengan validasi JavaScript -->
                 <div class="contact-form-wrapper reveal" data-delay="120">
                     <form class="contact-form" id="contact-form" novalidate>
                         <div class="form-group">
@@ -642,7 +852,6 @@
                         <button type="submit" class="btn btn-primary btn-full" id="submit-btn" data-magnetic>Send Private Inquiry</button>
                     </form>
 
-                    <!-- Panel konfirmasi sukses -->
                     <div class="form-success" id="form-success" hidden>
                         <span class="section-index">Inquiry Received</span>
                         <h3>Terima Kasih, <span id="confirm-name"></span>.</h3>
@@ -655,7 +864,7 @@
     </main>
 
     <!-- =========================================================
-         FOOTER LENGKAP DENGAN JAM LOKAL REAL-TIME
+         FOOTER LENGKAP
          ========================================================= -->
     <footer class="site-footer">
         <div class="container">
@@ -675,7 +884,7 @@
                         <a href="#about">About</a>
                         <a href="#works">Selected Works</a>
                         <a href="#process">Process</a>
-                        <a href="#faq">FAQ</a>
+                        <a href="#packages">Packages</a>
                         <a href="#contact">Contact</a>
                     </div>
                     <div class="footer-col">
@@ -696,7 +905,27 @@
     </footer>
 
     <!-- =========================================================
-         MODAL STUDI KASUS (POP-UP DETAIL PROYEK)
+         TOMBOL CEPAT MELAYANG (KONSULTASI & BACK-TO-TOP PROGRES SVG)
+         ========================================================= -->
+    <div class="floating-dock" id="floating-dock" aria-label="Pintasan cepat">
+        <a href="#contact" class="dock-btn dock-consult" title="Konsultasi Cepat" aria-label="Menuju formulir konsultasi">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="M4 6h16v12H4z"/>
+                <path d="M4 7l8 6 8-6"/>
+            </svg>
+        </a>
+
+        <button type="button" class="dock-btn dock-top" id="floating-top-btn" title="Kembali ke Atas" aria-label="Kembali ke atas halaman">
+            <svg class="progress-ring" viewBox="0 0 44 44" aria-hidden="true">
+                <circle class="progress-ring-bg" cx="22" cy="22" r="19"/>
+                <circle class="progress-ring-fill" id="dock-progress-circle" cx="22" cy="22" r="19"/>
+            </svg>
+            <span class="dock-arrow" aria-hidden="true">&uarr;</span>
+        </button>
+    </div>
+
+    <!-- =========================================================
+         MODAL STUDI KASUS (DENGAN SVG, PALET WARNA & RINCIAN ARTEFAK)
          ========================================================= -->
     <div class="modal-overlay" id="case-study-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
         <div class="modal-dialog">
@@ -704,7 +933,8 @@
 
             <div class="modal-banner" id="modal-banner">
                 <span class="modal-year" id="modal-year"></span>
-                <div class="modal-monogram" id="modal-monogram"></div>
+                <div class="modal-art-wrap" id="modal-art-wrap"></div>
+                <span class="modal-monogram-tag" id="modal-monogram"></span>
             </div>
 
             <div class="modal-content">
@@ -729,6 +959,18 @@
                 <div class="modal-story">
                     <h4>Tantangan &amp; Pendekatan</h4>
                     <p id="modal-description"></p>
+                </div>
+
+                <!-- Rincian palet warna & highlight desain di dalam modal -->
+                <div class="modal-details-box">
+                    <div class="modal-palette-block">
+                        <span class="meta-label">Palet Warna Proyek</span>
+                        <div class="palette-swatches" id="modal-palette"></div>
+                    </div>
+                    <div class="modal-highlights-block">
+                        <span class="meta-label">Sorotan Eksekusi</span>
+                        <ul class="modal-highlights" id="modal-highlights"></ul>
+                    </div>
                 </div>
 
                 <div class="modal-actions">

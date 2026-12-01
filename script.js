@@ -1,12 +1,12 @@
 /**
- * script.js — Interaktivitas & Koreografi Animasi Portofolio "ARUNA."
- * Menggunakan JavaScript modern (ES6+), IntersectionObserver, dan RequestAnimationFrame.
+ * script.js — Interaktivitas & Optimasi Performa Portofolio "ARUNA."
+ * Dirancang ringan untuk perangkat ponsel (Mode Ultra-Ringan) dan penuh animasi di desktop.
  */
 
 'use strict';
 
 /* ==========================================================================
-   DATA STUDI KASUS UNTUK MODAL PORTOFOLIO
+   DATA STUDI KASUS UNTUK MODAL PORTOFOLIO (TERMASUK PALET & SOROTAN)
    ========================================================================== */
 const CASE_STUDIES = {
     'sora-linen': {
@@ -19,6 +19,12 @@ const CASE_STUDIES = {
         role: 'Creative Direction & UI Architecture',
         outcome: '+64% Kunjungan Katalog Internasional',
         serviceValue: 'Brand Identity & Direction',
+        palette: ['#F7F3EC', '#DED2BF', '#A6834B', '#24201C'],
+        highlights: [
+            'Tata letak lookbook dua kolom berjarak lega',
+            'Tipografi serif editorial berpasangan dengan sans-serif ringan',
+            'Katalog koleksi musiman dengan navigasi instan'
+        ],
         description:
             'Sora & Linen membutuhkan identitas digital yang mampu menerjemahkan tekstur lembut kain linen alami ke dalam layar. Kami merancang sistem tipografi editorial yang lapang, palet warna krem organik, serta alur katalog koleksi musiman yang tenang agar calon pembeli dapat menikmati cerita di balik setiap tenunan.'
     },
@@ -32,6 +38,12 @@ const CASE_STUDIES = {
         role: 'Art Direction & Web Design',
         outcome: '3x Peningkatan Inquiry Proyek Privat',
         serviceValue: 'Architectural Showcase',
+        palette: ['#ECE9E3', '#C9C2B6', '#886835', '#1C1917'],
+        highlights: [
+            'Sistem grid proporsi arsitektural bergaya majalah seni',
+            'Hierarki spesifikasi hunian yang mudah dipindai',
+            'Optimasi tinggi untuk presentasi di tablet klien'
+        ],
         description:
             'Untuk studio arsitektur Kala Residence, tantangan utamanya adalah menampilkan portofolio hunian mewah tanpa membuat halaman terasa padat. Solusinya adalah tata letak bergaya majalah seni dengan rasio ruang kosong yang lega, garis pembatas halus, dan hierarki informasi proyek yang langsung terbaca dalam hitungan detik.'
     },
@@ -45,6 +57,12 @@ const CASE_STUDIES = {
         role: 'Digital Experience & Brand System',
         outcome: 'Peluncuran Koleksi Terjual Habis 14 Hari',
         serviceValue: 'Editorial Website Design',
+        palette: ['#F2E8D9', '#DFCFB6', '#9D7B45', '#1F1A15'],
+        highlights: [
+            'Presentasi narasi aroma (top, heart, base notes)',
+            'Transisi warna hangat dengan aksen emas lembut',
+            'Alur pra-pesan edisi terbatas bebas gangguan'
+        ],
         description:
             'Vérana adalah lini parfum botani edisi terbatas. Website ini dirancang layaknya ruang galeri aroma: setiap varian wewangian dipresentasikan dengan narasi puitis, catatan bahan baku alami, serta aksen emas lembut yang memperkuat kesan eksklusif tanpa terasa mencolok.'
     },
@@ -58,6 +76,12 @@ const CASE_STUDIES = {
         role: 'Brand Positioning & Guidelines',
         outcome: 'Konsistensi Identitas di 4 Kanal Digital',
         serviceValue: 'Brand Identity & Direction',
+        palette: ['#E8E4DC', '#B9B0A2', '#A6834B', '#141210'],
+        highlights: [
+            'Perancangan monogram geometris berpresisi tinggi',
+            'Panduan penggunaan tipografi angka (tabular numerals)',
+            'Mode gelap Obsidian untuk katalog malam kolektor'
+        ],
         description:
             'Kami menyusun ulang bahasa visual Aurea agar selaras dengan ketelitian mekanik jam tangan klasik. Fokus utamanya meliputi perancangan monogram presisi, standar jarak tipografi, dan sistem dokumentasi koleksi bagi anggota klub kolektor.'
     },
@@ -71,6 +95,12 @@ const CASE_STUDIES = {
         role: 'Visual Direction & Showcase Web',
         outcome: 'Pemenang Desain Web Butik Asia 2024',
         serviceValue: 'Architectural Showcase',
+        palette: ['#EFE7DA', '#D4C3AA', '#8C6B37', '#26211B'],
+        highlights: [
+            'Ritme gulir lambat yang menghadirkan suasana tenang resor',
+            'Integrasi jadwal ketersediaan vila per musim',
+            'Ilustrasi arsitektur paviliun berbasis vektor tajam'
+        ],
         description:
             'Nusa Sanctuary memadukan arsitektur kayu tropis dengan ketenangan alam pesisir. Pengalaman situs web dirancang mengalir perlahan, menghadirkan ritme visual yang menenangkan sehingga tamu dapat merasakan suasana resor bahkan sebelum melakukan reservasi.'
     },
@@ -84,6 +114,12 @@ const CASE_STUDIES = {
         role: 'UX Strategy & Editorial Design',
         outcome: '+85% Reservasi Sesi Cicip Teh Privat',
         serviceValue: 'Editorial Website Design',
+        palette: ['#F4EFE6', '#DDD0BC', '#937340', '#201D1A'],
+        highlights: [
+            'Peta asal daun teh pegunungan Jawa Barat',
+            'Formulir reservasi sesi cicip privat yang ringkas',
+            'Pengalaman baca yang sangat ringan di perangkat seluler'
+        ],
         description:
             'Rumah teh kontemporer ini memerlukan platform yang menjelaskan filosofi penyeduhan teh daun tunggal dari Jawa Barat sekaligus memudahkan pemesanan sesi privat. Kami membangun antarmuka yang intim, hangat, dan mudah dinavigasi oleh berbagai kalangan.'
     }
@@ -95,18 +131,28 @@ const CASE_STUDIES = {
 document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.add('js-enabled', 'is-loading');
 
+    const isDesktopPointer = window.matchMedia('(pointer: fine) and (min-width: 769px)').matches;
+
     initThemeToggle();
-    initPreloader();
-    initCustomCursorAndTouch();
-    initParallaxEffects();
+    initPreloader(isDesktopPointer);
+
+    // Efek berat (kursor magnetik & parallax 3D) hanya dijalankan di desktop agar HP bebas lag
+    if (isDesktopPointer) {
+        initCustomCursor();
+        initParallaxEffects();
+    }
+
     initStudioClock();
     initScrollEffects();
+    initTimelineObserver();
     initScrollReveal();
     initMetricsCounter();
     initActiveNavigation();
     initMobileMenu();
     initWorksFilter();
     initCaseStudyModal();
+    initPackages();
+    initTestimonialsCarousel();
     initFaqAccordion();
     initCopyEmail();
     initContactForm();
@@ -141,7 +187,7 @@ function initThemeToggle() {
 /* ==========================================================================
    2. LUXURY PRELOADER & ANIMASI SVG LINE DRAW
    ========================================================================== */
-function initPreloader() {
+function initPreloader(isDesktop) {
     const preloader = document.getElementById('preloader');
     const progressBar = document.getElementById('preloader-progress');
     const svgElements = prepareSvgLineDraw();
@@ -152,7 +198,6 @@ function initPreloader() {
         return;
     }
 
-    // Menggerakkan garis kemajuan preloader secara halus
     requestAnimationFrame(() => {
         if (progressBar) progressBar.style.width = '100%';
     });
@@ -163,8 +208,8 @@ function initPreloader() {
         triggerSvgLineDraw(svgElements);
     };
 
-    // Tirai terangkat setelah animasi garis preloader selesai
-    setTimeout(finishPreloader, 780);
+    // Sedikit lebih cepat di layar HP agar pengunjung langsung bisa berinteraksi
+    setTimeout(finishPreloader, isDesktop ? 720 : 480);
 }
 
 function prepareSvgLineDraw() {
@@ -187,137 +232,98 @@ function triggerSvgLineDraw(elements) {
     elements.forEach((el, index) => {
         setTimeout(() => {
             el.style.strokeDashoffset = '0';
-        }, index * 160);
+        }, index * 140);
     });
 }
 
 /* ==========================================================================
-   3. KURSOR MAGNETIK (DESKTOP) & GELOMBANG SENTUH (PONSEL)
+   3. KURSOR MAGNETIK (DESKTOP SAJA)
    ========================================================================== */
-function initCustomCursorAndTouch() {
+function initCustomCursor() {
     const cursorDot = document.getElementById('cursor-dot');
     const cursorRing = document.getElementById('cursor-ring');
+    if (!cursorDot || !cursorRing) return;
+
     const interactiveSelectors = 'a, button, .work-card, input, select, textarea';
+    let mouseX = -100;
+    let mouseY = -100;
+    let ringX = -100;
+    let ringY = -100;
 
-    // Pantau pergerakan mouse untuk kursor halus dengan interpolasi (lerp)
-    if (cursorDot && cursorRing && window.matchMedia('(pointer: fine)').matches) {
-        let mouseX = -100;
-        let mouseY = -100;
-        let ringX = -100;
-        let ringY = -100;
+    document.addEventListener('mousemove', (event) => {
+        mouseX = event.clientX;
+        mouseY = event.clientY;
+        document.body.classList.add('has-cursor');
+        cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+    });
 
-        document.addEventListener('mousemove', (event) => {
-            mouseX = event.clientX;
-            mouseY = event.clientY;
-            document.body.classList.add('has-cursor');
-            cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
-        });
-
-        const animateRing = () => {
-            // Mengikuti posisi kursor dengan sedikit jeda lembut (0.16)
-            ringX += (mouseX - ringX) * 0.16;
-            ringY += (mouseY - ringY) * 0.16;
-            cursorRing.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
-            requestAnimationFrame(animateRing);
-        };
+    const animateRing = () => {
+        ringX += (mouseX - ringX) * 0.16;
+        ringY += (mouseY - ringY) * 0.16;
+        cursorRing.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
         requestAnimationFrame(animateRing);
+    };
+    requestAnimationFrame(animateRing);
 
-        document.addEventListener('mouseover', (event) => {
-            if (event.target.closest(interactiveSelectors)) {
-                cursorRing.classList.add('is-hovering');
-            }
+    document.addEventListener('mouseover', (event) => {
+        if (event.target.closest(interactiveSelectors)) cursorRing.classList.add('is-hovering');
+    });
+
+    document.addEventListener('mouseout', (event) => {
+        if (event.target.closest(interactiveSelectors)) cursorRing.classList.remove('is-hovering');
+    });
+
+    document.addEventListener('mousedown', () => cursorRing.classList.add('is-pressed'));
+    document.addEventListener('mouseup', () => cursorRing.classList.remove('is-pressed'));
+    document.addEventListener('mouseleave', () => document.body.classList.remove('has-cursor'));
+
+    document.querySelectorAll('[data-magnetic]').forEach((el) => {
+        el.addEventListener('mousemove', (event) => {
+            const rect = el.getBoundingClientRect();
+            const offsetX = (event.clientX - rect.left - rect.width / 2) * 0.16;
+            const offsetY = (event.clientY - rect.top - rect.height / 2) * 0.16;
+            el.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0)`;
         });
 
-        document.addEventListener('mouseout', (event) => {
-            if (event.target.closest(interactiveSelectors)) {
-                cursorRing.classList.remove('is-hovering');
-            }
+        el.addEventListener('mouseleave', () => {
+            el.style.transform = '';
         });
-
-        document.addEventListener('mousedown', () => cursorRing.classList.add('is-pressed'));
-        document.addEventListener('mouseup', () => cursorRing.classList.remove('is-pressed'));
-        document.addEventListener('mouseleave', () => document.body.classList.remove('has-cursor'));
-
-        // Efek tarikan magnetik ringan pada elemen bertanda data-magnetic
-        document.querySelectorAll('[data-magnetic]').forEach((el) => {
-            el.addEventListener('mousemove', (event) => {
-                const rect = el.getBoundingClientRect();
-                const offsetX = (event.clientX - rect.left - rect.width / 2) * 0.18;
-                const offsetY = (event.clientY - rect.top - rect.height / 2) * 0.18;
-                el.style.transform = `translate3d(${offsetX}px, ${offsetY}px, 0)`;
-            });
-
-            el.addEventListener('mouseleave', () => {
-                el.style.transform = '';
-            });
-        });
-    }
-
-    // Gelombang sentuh keemasan untuk perangkat layar sentuh (HP & tablet)
-    document.addEventListener(
-        'touchstart',
-        (event) => {
-            const touch = event.touches[0];
-            if (!touch) return;
-
-            const ripple = document.createElement('span');
-            ripple.className = 'touch-ripple';
-            ripple.style.left = `${touch.clientX}px`;
-            ripple.style.top = `${touch.clientY}px`;
-            document.body.appendChild(ripple);
-
-            setTimeout(() => ripple.remove(), 650);
-        },
-        { passive: true }
-    );
+    });
 }
 
 /* ==========================================================================
-   4. EFEK PARALLAX (GERAK KEDALAMAN PADA KURSOR & GULIR)
+   4. PARALLAX DESKTOP SAJA (TANPA MEMBEBANI SCROLL DI HP)
    ========================================================================== */
 function initParallaxEffects() {
     const heroSection = document.querySelector('.hero');
     const heroCard = document.getElementById('hero-parallax-card');
     const parallaxLayers = document.querySelectorAll('.parallax-layer');
 
-    // Parallax mengikuti posisi gulir di semua perangkat (desktop & ponsel)
-    window.addEventListener(
-        'scroll',
-        () => {
-            const scrollY = window.scrollY;
-            parallaxLayers.forEach((layer) => {
-                const speed = Number(layer.getAttribute('data-speed')) || 0.03;
-                layer.style.setProperty('--py', `${scrollY * speed * 3.5}px`);
-            });
-        },
-        { passive: true }
-    );
+    if (!heroSection || !heroCard) return;
 
-    // Kemiringan 3D halus pada bingkai Hero saat kursor bergerak di atasnya
-    if (heroSection && heroCard) {
-        heroSection.addEventListener('mousemove', (event) => {
-            const rect = heroSection.getBoundingClientRect();
-            const normX = (event.clientX - rect.left) / rect.width - 0.5;
-            const normY = (event.clientY - rect.top) / rect.height - 0.5;
+    heroSection.addEventListener('mousemove', (event) => {
+        const rect = heroSection.getBoundingClientRect();
+        const normX = (event.clientX - rect.left) / rect.width - 0.5;
+        const normY = (event.clientY - rect.top) / rect.height - 0.5;
 
-            heroCard.style.setProperty('--tilt-y', `${normX * 7}deg`);
-            heroCard.style.setProperty('--tilt-x', `${normY * -7}deg`);
+        heroCard.style.setProperty('--tilt-y', `${normX * 6}deg`);
+        heroCard.style.setProperty('--tilt-x', `${normY * -6}deg`);
 
-            parallaxLayers.forEach((layer) => {
-                const speed = Number(layer.getAttribute('data-speed')) || 0.03;
-                layer.style.setProperty('--px', `${normX * speed * 900}px`);
-            });
+        parallaxLayers.forEach((layer) => {
+            const speed = Number(layer.getAttribute('data-speed')) || 0.03;
+            layer.style.setProperty('--px', `${normX * speed * 750}px`);
+            layer.style.setProperty('--py', `${normY * speed * 550}px`);
         });
+    });
 
-        heroSection.addEventListener('mouseleave', () => {
-            heroCard.style.setProperty('--tilt-x', '0deg');
-            heroCard.style.setProperty('--tilt-y', '0deg');
-        });
-    }
+    heroSection.addEventListener('mouseleave', () => {
+        heroCard.style.setProperty('--tilt-x', '0deg');
+        heroCard.style.setProperty('--tilt-y', '0deg');
+    });
 }
 
 /* ==========================================================================
-   5. PENUNJUK WAKTU LOKAL STUDIO JAKARTA (REAL-TIME)
+   5. PENUNJUK WAKTU LOKAL STUDIO JAKARTA
    ========================================================================== */
 function initStudioClock() {
     const heroClock = document.getElementById('studio-clock');
@@ -341,12 +347,8 @@ function initStudioClock() {
 
     const updateClock = () => {
         const now = new Date();
-        if (heroClock) {
-            heroClock.textContent = `Jakarta — ${shortFormat.format(now)} WIB`;
-        }
-        if (footerClock) {
-            footerClock.textContent = `Waktu Studio: ${fullFormat.format(now)} WIB`;
-        }
+        if (heroClock) heroClock.textContent = `Jakarta — ${shortFormat.format(now)} WIB`;
+        if (footerClock) footerClock.textContent = `Waktu Studio: ${fullFormat.format(now)} WIB`;
     };
 
     updateClock();
@@ -354,43 +356,91 @@ function initStudioClock() {
 }
 
 /* ==========================================================================
-   6. EFEK GULIR (PROGRESS BAR, STICKY HEADER & GARIS TIMELINE)
+   6. EFEK GULIR RINGAN (DIKUMPULKAN DENGAN REQUESTANIMATIONFRAME)
    ========================================================================== */
 function initScrollEffects() {
     const progressBar = document.getElementById('scroll-progress');
     const siteHeader = document.getElementById('site-header');
-    const timelineWrapper = document.getElementById('timeline-wrapper');
-    const timelineFill = document.getElementById('timeline-fill');
+    const floatingDock = document.getElementById('floating-dock');
+    const dockProgressCircle = document.getElementById('dock-progress-circle');
+    const floatingTopBtn = document.getElementById('floating-top-btn');
+    const circleCircumference = 119.38; // 2 * pi * r (r = 19)
 
-    const updateOnScroll = () => {
+    let ticking = false;
+
+    const updateFrame = () => {
         const scrollTop = window.scrollY;
         const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        const ratio = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
 
         if (progressBar) {
-            progressBar.style.width = `${Math.min(progress, 100)}%`;
+            progressBar.style.transform = `scaleX(${ratio})`;
         }
 
         if (siteHeader) {
             siteHeader.classList.toggle('scrolled', scrollTop > 24);
         }
 
-        // Mengisi garis progres timeline saat bagian Process memasuki layar
-        if (timelineWrapper && timelineFill) {
-            const rect = timelineWrapper.getBoundingClientRect();
-            const windowHeight = window.innerHeight;
-            if (rect.top < windowHeight * 0.8) {
-                timelineFill.style.width = '100%';
-            }
+        if (floatingDock) {
+            floatingDock.classList.toggle('is-visible', scrollTop > 360);
         }
+
+        if (dockProgressCircle) {
+            dockProgressCircle.style.strokeDashoffset = `${circleCircumference * (1 - ratio)}`;
+        }
+
+        ticking = false;
     };
 
-    window.addEventListener('scroll', updateOnScroll, { passive: true });
-    updateOnScroll();
+    window.addEventListener(
+        'scroll',
+        () => {
+            if (!ticking) {
+                ticking = true;
+                requestAnimationFrame(updateFrame);
+            }
+        },
+        { passive: true }
+    );
+
+    updateFrame();
+
+    if (floatingTopBtn) {
+        floatingTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
 }
 
 /* ==========================================================================
-   7. ANIMASI MUNCUL HALUS SAAT DIGULIR (INTERSECTION OBSERVER)
+   7. TIMELINE PROCESS OBSERVER (TANPA GETBOUNDINGCLIENTRECT DI SCROLL)
+   ========================================================================== */
+function initTimelineObserver() {
+    const timelineWrapper = document.getElementById('timeline-wrapper');
+    if (!timelineWrapper) return;
+
+    if (!('IntersectionObserver' in window)) {
+        timelineWrapper.classList.add('is-drawn');
+        return;
+    }
+
+    const observer = new IntersectionObserver(
+        (entries, obs) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    timelineWrapper.classList.add('is-drawn');
+                    obs.unobserve(entry.target);
+                }
+            });
+        },
+        { threshold: 0.25 }
+    );
+
+    observer.observe(timelineWrapper);
+}
+
+/* ==========================================================================
+   8. SCROLL REVEAL & 9. ANIMATED METRICS COUNTER
    ========================================================================== */
 function initScrollReveal() {
     const revealElements = document.querySelectorAll('.reveal');
@@ -408,26 +458,18 @@ function initScrollReveal() {
 
                 const target = entry.target;
                 const delay = target.getAttribute('data-delay');
-                if (delay) {
-                    target.style.transitionDelay = `${delay}ms`;
-                }
+                if (delay) target.style.transitionDelay = `${delay}ms`;
 
                 target.classList.add('is-visible');
                 observer.unobserve(target);
             });
         },
-        {
-            threshold: 0.1,
-            rootMargin: '0px 0px -36px 0px'
-        }
+        { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
     );
 
     revealElements.forEach((el) => revealObserver.observe(el));
 }
 
-/* ==========================================================================
-   8. ANIMASI HITUNG ANGKA METRIK (ANIMATED COUNTER)
-   ========================================================================== */
 function initMetricsCounter() {
     const metricsGrid = document.getElementById('metrics-grid');
     if (!metricsGrid) return;
@@ -439,7 +481,7 @@ function initMetricsCounter() {
         const target = Number(element.getAttribute('data-target')) || 0;
         const suffix = element.getAttribute('data-suffix') || '';
         const shouldPad = element.getAttribute('data-pad') === 'true';
-        const duration = 1400;
+        const duration = 1200;
         const startTime = performance.now();
 
         const step = (currentTime) => {
@@ -453,9 +495,7 @@ function initMetricsCounter() {
 
             element.textContent = `${formatted}${suffix}`;
 
-            if (progress < 1) {
-                requestAnimationFrame(step);
-            }
+            if (progress < 1) requestAnimationFrame(step);
         };
 
         requestAnimationFrame(step);
@@ -471,14 +511,14 @@ function initMetricsCounter() {
                 }
             });
         },
-        { threshold: 0.35 }
+        { threshold: 0.3 }
     );
 
     metricsObserver.observe(metricsGrid);
 }
 
 /* ==========================================================================
-   9. PENANDA MENU NAVIGASI AKTIF OTOMATIS
+   10. PENANDA MENU AKTIF & 11. MOBILE MENU DRAWER
    ========================================================================== */
 function initActiveNavigation() {
     const sections = document.querySelectorAll('main section[id]');
@@ -487,31 +527,22 @@ function initActiveNavigation() {
 
     const setActiveLink = (sectionId) => {
         navLinks.forEach((link) => {
-            const isMatch = link.getAttribute('data-section') === sectionId;
-            link.classList.toggle('active', isMatch);
+            link.classList.toggle('active', link.getAttribute('data-section') === sectionId);
         });
     };
 
     const navObserver = new IntersectionObserver(
         (entries) => {
             entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    setActiveLink(entry.target.id);
-                }
+                if (entry.isIntersecting) setActiveLink(entry.target.id);
             });
         },
-        {
-            rootMargin: '-35% 0px -55% 0px',
-            threshold: 0
-        }
+        { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
     );
 
     sections.forEach((section) => navObserver.observe(section));
 }
 
-/* ==========================================================================
-   10. MOBILE MENU DRAWER
-   ========================================================================== */
 function initMobileMenu() {
     const menuToggle = document.getElementById('menu-toggle');
     const mainNav = document.getElementById('main-nav');
@@ -537,14 +568,12 @@ function initMobileMenu() {
     navLinks.forEach((link) => link.addEventListener('click', () => toggleMenu(false)));
 
     document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && mainNav.classList.contains('is-open')) {
-            toggleMenu(false);
-        }
+        if (event.key === 'Escape' && mainNav.classList.contains('is-open')) toggleMenu(false);
     });
 }
 
 /* ==========================================================================
-   11. FILTER KATEGORI KARYA
+   12. FILTER KATEGORI KARYA & 13. MODAL STUDI KASUS DETAIL
    ========================================================================== */
 function initWorksFilter() {
     const filterButtons = document.querySelectorAll('.filter-btn');
@@ -559,9 +588,7 @@ function initWorksFilter() {
             button.classList.add('active');
 
             workCards.forEach((card) => {
-                const cardCategory = card.getAttribute('data-category');
-                const shouldShow = selectedFilter === 'all' || cardCategory === selectedFilter;
-
+                const shouldShow = selectedFilter === 'all' || card.getAttribute('data-category') === selectedFilter;
                 card.classList.remove('is-filtering-in');
 
                 if (shouldShow) {
@@ -577,9 +604,6 @@ function initWorksFilter() {
     });
 }
 
-/* ==========================================================================
-   12. MODAL STUDI KASUS INTERAKTIF
-   ========================================================================== */
 function initCaseStudyModal() {
     const modal = document.getElementById('case-study-modal');
     const closeBtn = document.getElementById('modal-close');
@@ -590,6 +614,7 @@ function initCaseStudyModal() {
 
     const modalBanner = document.getElementById('modal-banner');
     const modalYear = document.getElementById('modal-year');
+    const modalArtWrap = document.getElementById('modal-art-wrap');
     const modalMonogram = document.getElementById('modal-monogram');
     const modalCategory = document.getElementById('modal-category');
     const modalTitle = document.getElementById('modal-title');
@@ -597,11 +622,13 @@ function initCaseStudyModal() {
     const modalRole = document.getElementById('modal-role');
     const modalOutcome = document.getElementById('modal-outcome');
     const modalDescription = document.getElementById('modal-description');
+    const modalPalette = document.getElementById('modal-palette');
+    const modalHighlights = document.getElementById('modal-highlights');
 
     let activeProjectService = '';
     let lastFocusedElement = null;
 
-    const openModal = (projectId) => {
+    const openModal = (projectId, sourceCard) => {
         const data = CASE_STUDIES[projectId];
         if (!data) return;
 
@@ -617,6 +644,31 @@ function initCaseStudyModal() {
         modalRole.textContent = data.role;
         modalOutcome.textContent = data.outcome;
         modalDescription.textContent = data.description;
+
+        // Menyalin ilustrasi SVG asli kartu ke dalam banner modal
+        modalArtWrap.replaceChildren();
+        const cardSvg = sourceCard ? sourceCard.querySelector('.work-svg') : null;
+        if (cardSvg) {
+            modalArtWrap.appendChild(cardSvg.cloneNode(true));
+        }
+
+        // Menampilkan contoh palet warna proyek
+        modalPalette.replaceChildren();
+        data.palette.forEach((hex) => {
+            const swatch = document.createElement('span');
+            swatch.className = 'palette-swatch';
+            swatch.style.backgroundColor = hex;
+            swatch.title = hex;
+            modalPalette.appendChild(swatch);
+        });
+
+        // Menampilkan daftar sorotan eksekusi desain
+        modalHighlights.replaceChildren();
+        data.highlights.forEach((point) => {
+            const li = document.createElement('li');
+            li.textContent = point;
+            modalHighlights.appendChild(li);
+        });
 
         modal.hidden = false;
         document.body.classList.add('modal-open');
@@ -636,12 +688,12 @@ function initCaseStudyModal() {
             if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
                 lastFocusedElement.focus();
             }
-        }, 300);
+        }, 280);
     };
 
     workCards.forEach((card) => {
         card.addEventListener('click', () => {
-            openModal(card.getAttribute('data-project'));
+            openModal(card.getAttribute('data-project'), card);
         });
     });
 
@@ -657,25 +709,167 @@ function initCaseStudyModal() {
     if (inquireBtn) {
         inquireBtn.addEventListener('click', () => {
             closeModal();
-            const serviceSelect = document.getElementById('service');
-            const contactSection = document.getElementById('contact');
-            const fullNameInput = document.getElementById('full-name');
-
-            if (serviceSelect && activeProjectService) {
-                serviceSelect.value = activeProjectService;
-            }
-            if (contactSection) {
-                contactSection.scrollIntoView({ behavior: 'smooth' });
-            }
-            setTimeout(() => {
-                if (fullNameInput) fullNameInput.focus();
-            }, 600);
+            scrollToContactWithService(activeProjectService);
         });
     }
 }
 
 /* ==========================================================================
-   13. ACCORDION FAQ (BUKA-TUTUP PERTANYAAN UMUM)
+   14. PAKET LAYANAN (SAKELAR MATA UANG & PILIH PAKET)
+   ========================================================================== */
+function initPackages() {
+    const currencyBtns = document.querySelectorAll('.currency-btn');
+    const priceValues = document.querySelectorAll('.price-value');
+    const selectBtns = document.querySelectorAll('.select-package-btn');
+
+    currencyBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const currency = btn.getAttribute('data-currency');
+            currencyBtns.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            priceValues.forEach((el) => {
+                const nextPrice = currency === 'USD'
+                    ? el.getAttribute('data-usd')
+                    : el.getAttribute('data-idr');
+                if (nextPrice) el.textContent = nextPrice;
+            });
+        });
+    });
+
+    selectBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const targetService = btn.getAttribute('data-package');
+            scrollToContactWithService(targetService);
+            showToast('Paket telah dipilih di formulir konsultasi.');
+        });
+    });
+}
+
+function scrollToContactWithService(serviceValue) {
+    const serviceSelect = document.getElementById('service');
+    const contactSection = document.getElementById('contact');
+    const fullNameInput = document.getElementById('full-name');
+
+    if (serviceSelect && serviceValue) {
+        serviceSelect.value = serviceValue;
+    }
+    if (contactSection) {
+        contactSection.scrollIntoView({ behavior: 'smooth' });
+    }
+    setTimeout(() => {
+        if (fullNameInput) fullNameInput.focus();
+    }, 550);
+}
+
+/* ==========================================================================
+   15. CAROUSEL TESTIMONI INTERAKTIF (TOMBOL + SWIPE JARI DI HP)
+   ========================================================================== */
+function initTestimonialsCarousel() {
+    const viewport = document.getElementById('testimonial-carousel');
+    const track = document.getElementById('carousel-track');
+    const prevBtn = document.getElementById('carousel-prev');
+    const nextBtn = document.getElementById('carousel-next');
+    const dotsWrap = document.getElementById('carousel-dots');
+
+    if (!viewport || !track) return;
+
+    const cards = Array.from(track.querySelectorAll('.quote-card'));
+    if (!cards.length) return;
+
+    let currentIndex = 0;
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    const getVisibleCount = () => (window.innerWidth <= 768 ? 1 : 2);
+    const getMaxIndex = () => Math.max(cards.length - getVisibleCount(), 0);
+
+    const renderDots = () => {
+        if (!dotsWrap) return;
+        dotsWrap.replaceChildren();
+        const totalSteps = getMaxIndex() + 1;
+
+        for (let i = 0; i < totalSteps; i += 1) {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = `carousel-dot${i === currentIndex ? ' active' : ''}`;
+            dot.setAttribute('aria-label', `Tampilkan testimoni ke-${i + 1}`);
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsWrap.appendChild(dot);
+        }
+    };
+
+    const updateCarousel = () => {
+        const maxIdx = getMaxIndex();
+        if (currentIndex > maxIdx) currentIndex = maxIdx;
+        if (currentIndex < 0) currentIndex = 0;
+
+        const gap = 28;
+        const cardWidth = cards[0].getBoundingClientRect().width;
+        const offset = currentIndex * (cardWidth + gap);
+        track.style.transform = `translate3d(-${offset}px, 0, 0)`;
+
+        if (prevBtn) prevBtn.disabled = currentIndex === 0;
+        if (nextBtn) nextBtn.disabled = currentIndex >= maxIdx;
+
+        if (dotsWrap) {
+            const dots = dotsWrap.querySelectorAll('.carousel-dot');
+            dots.forEach((dot, idx) => dot.classList.toggle('active', idx === currentIndex));
+        }
+    };
+
+    const goToSlide = (index) => {
+        currentIndex = Math.max(0, Math.min(index, getMaxIndex()));
+        updateCarousel();
+    };
+
+    if (prevBtn) prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+    // Mendukung gerakan swipe horizontal dengan jari di ponsel
+    viewport.addEventListener(
+        'touchstart',
+        (event) => {
+            const touch = event.touches[0];
+            if (!touch) return;
+            touchStartX = touch.clientX;
+            touchStartY = touch.clientY;
+        },
+        { passive: true }
+    );
+
+    viewport.addEventListener(
+        'touchend',
+        (event) => {
+            const touch = event.changedTouches[0];
+            if (!touch) return;
+
+            const deltaX = touch.clientX - touchStartX;
+            const deltaY = touch.clientY - touchStartY;
+
+            // Hanya pindah slide jika geseran horizontal lebih dominan daripada gulir vertikal
+            if (Math.abs(deltaX) > 42 && Math.abs(deltaX) > Math.abs(deltaY)) {
+                if (deltaX < 0) {
+                    goToSlide(currentIndex + 1);
+                } else {
+                    goToSlide(currentIndex - 1);
+                }
+            }
+        },
+        { passive: true }
+    );
+
+    window.addEventListener('resize', () => {
+        renderDots();
+        updateCarousel();
+    });
+
+    renderDots();
+    updateCarousel();
+}
+
+/* ==========================================================================
+   16. ACCORDION FAQ, SALIN EMAIL & VALIDASI FORMULIR
    ========================================================================== */
 function initFaqAccordion() {
     const faqItems = document.querySelectorAll('.faq-item');
@@ -688,7 +882,6 @@ function initFaqAccordion() {
         questionBtn.addEventListener('click', () => {
             const isAlreadyOpen = item.classList.contains('is-open');
 
-            // Tutup semua item lain agar tampilan tetap ringkas dan elegan
             faqItems.forEach((other) => {
                 other.classList.remove('is-open');
                 const otherBtn = other.querySelector('.faq-question');
@@ -703,9 +896,6 @@ function initFaqAccordion() {
     });
 }
 
-/* ==========================================================================
-   14. SALIN ALAMAT EMAIL SATU KLIK (DUKUNG CLIPBOARD & FALLBACK HTTP LOKAL)
-   ========================================================================== */
 function initCopyEmail() {
     const copyBtn = document.getElementById('copy-email-btn');
     const emailLink = document.getElementById('email-address');
@@ -725,7 +915,6 @@ function initCopyEmail() {
             }
         }
 
-        // Fallback agar tetap berfungsi saat dibuka lewat IP Wi-Fi lokal (HTTP non-HTTPS)
         if (!copied) {
             const tempInput = document.createElement('textarea');
             tempInput.value = emailText;
@@ -755,9 +944,6 @@ function initCopyEmail() {
     });
 }
 
-/* ==========================================================================
-   15. VALIDASI FORMULIR KONTAK & NOTIFIKASI TOAST
-   ========================================================================== */
 function initContactForm() {
     const form = document.getElementById('contact-form');
     const successBox = document.getElementById('form-success');
@@ -847,7 +1033,7 @@ function initContactForm() {
             submitBtn.textContent = 'Send Private Inquiry';
 
             showToast('Terima kasih! Pesan konsultasi Anda berhasil dikirim.');
-        }, 500);
+        }, 450);
     });
 
     if (resetBtn) {
@@ -872,11 +1058,9 @@ function showToast(message) {
     toast.textContent = message;
     toast.classList.add('is-visible');
 
-    if (toastTimeoutId) {
-        clearTimeout(toastTimeoutId);
-    }
+    if (toastTimeoutId) clearTimeout(toastTimeoutId);
 
     toastTimeoutId = setTimeout(() => {
         toast.classList.remove('is-visible');
-    }, 3600);
+    }, 3400);
 }
